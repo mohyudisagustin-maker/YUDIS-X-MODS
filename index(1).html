@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050805">
+<title>YUDIS X MODS</title>
+<style>
+:root{--bg:#050805;--panel:#101810;--green:#39ff14;--muted:#9aab99;--line:#254025}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#163018 0,#080d08 38%,var(--bg) 75%);color:#f1fff0;font-family:Arial,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+#loader{position:fixed;inset:0;background:#030603;display:grid;place-items:center;z-index:10;transition:opacity .5s}
+.loader-box{text-align:center;width:min(82%,340px)}
+.logo{width:82px;height:82px;border:2px solid var(--green);border-radius:24px;display:grid;place-items:center;margin:0 auto 20px;color:var(--green);font-size:28px;font-weight:900;box-shadow:0 0 24px #39ff1455}
+.loader-title{font-weight:900;letter-spacing:2px;font-size:21px}
+.track{height:6px;background:#1b2b1b;border-radius:20px;margin-top:22px;overflow:hidden}
+.progress{height:100%;width:0;background:var(--green);animation:load 1.8s ease forwards;box-shadow:0 0 12px var(--green)}
+@keyframes load{to{width:100%}}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 16px;max-width:760px;margin:auto}
+.profile{display:flex;align-items:center;gap:11px}
+.avatar{width:46px;height:46px;border-radius:50%;border:2px solid var(--green);background:#142414;display:grid;place-items:center;color:var(--green);font-weight:900}
+.small{font-size:12px;color:var(--muted);margin-top:4px}
+.status{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:12px;font-weight:bold}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:#101810;color:var(--green);font-size:20px}
+main{max-width:760px;margin:auto;padding:8px 16px 40px}
+.hero{padding:23px 20px;border:1px solid #2a4d2a;border-radius:20px;background:linear-gradient(135deg,#142b15,#0b110b 70%);box-shadow:0 12px 35px #0008}
+.eyebrow{color:var(--green);font-size:11px;letter-spacing:2px;font-weight:bold}
+h1{font-size:27px;margin:10px 0 8px}
+p{color:var(--muted);line-height:1.5;font-size:13px;margin:0}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 13px}
+h2{font-size:16px;margin:0}
+.section-title span{font-size:11px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.tool{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;min-height:125px;text-align:left;color:white;transition:.2s}
+.tool:active{transform:scale(.97);border-color:var(--green)}
+.tool .symbol{font-size:23px;color:var(--green);margin-bottom:13px}
+.tool strong{display:block;font-size:14px;margin-bottom:5px}
+.tool small{color:var(--muted);font-size:11px;line-height:1.4}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.info-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #1c2b1c;font-size:13px}
+.info-row:last-child{border:0}
+.info-row span{color:var(--muted)}
+footer{text-align:center;color:#718171;font-size:11px;padding:24px}
+.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;padding:20px;align-items:center;justify-content:center}
+.modal.show{display:flex}
+.modal-card{width:min(100%,420px);background:#101810;border:1px solid var(--green);border-radius:20px;padding:20px;box-shadow:0 0 35px #39ff1422}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.close{background:none;border:0;color:white;font-size:24px}
+.setting-line{padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;color:#d9ead8}
+.setting-line:last-of-type{border:0}
+.action{margin-top:16px;width:100%;border:0;border-radius:12px;padding:12px;background:var(--green);color:#041004;font-weight:900}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#183018;border:1px solid var(--green);padding:11px 16px;border-radius:12px;font-size:12px;transition:.25s;z-index:8;white-space:nowrap}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div id="loader">
+  <div class="loader-box">
+    <div class="logo">YD</div>
+    <div class="loader-title">YUDIS X MODS</div>
+    <p style="margin-top:8px">Menyiapkan website...</p>
+    <div class="track"><div class="progress"></div></div>
+  </div>
+</div>
+
+<header>
+  <div class="profile">
+    <div class="avatar">YD</div>
+    <div><strong>YUDIS X MODS</strong><div class="small"><span class="status"><i class="dot"></i><span id="statusText">ONLINE</span></span></div></div>
+  </div>
+  <button class="icon-btn" id="settingsBtn" aria-label="Buka pengaturan">⚙</button>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="eyebrow">WELCOME TO</div>
+    <h1>YUDIS X MODS</h1>
+    <p>Portal tools dengan tampilan hijau neon. Pilih menu di bawah untuk membuka informasi dan utilitas website.</p>
+  </section>
+
+  <div class="section-title"><h2>MENU FITUR</h2><span>TOOLS CENTER</span></div>
+  <section class="grid">
+    <button class="tool" data-title="Informasi Perangkat" data-desc="Nama browser: "><div class="symbol">▣</div><strong>Info Perangkat</strong><small>Lihat informasi browser dan perangkat.</small></button>
+    <button class="tool" data-title="Koneksi Internet" data-desc="Status koneksi diperbarui otomatis oleh browser."><div class="symbol">◉</div><strong>Status Koneksi</strong><small>Periksa status online atau offline.</small></button>
+    <button class="tool" data-title="Jam Digital" data-desc="Waktu perangkat: "><div class="symbol">◷</div><strong>Jam Digital</strong><small>Lihat waktu lokal perangkat.</small></button>
+    <button class="tool" data-title="Catatan" data-desc="Gunakan catatan sederhana di perangkatmu."><div class="symbol">✎</div><strong>Catatan</strong><small>Ruang untuk mencatat hal penting.</small></button>
+    <button class="tool" data-title="Pusat Bantuan" data-desc="Hubungi pemilik website untuk bantuan lebih lanjut."><div class="symbol">?</div><strong>Pusat Bantuan</strong><small>Informasi bantuan penggunaan website.</small></button>
+    <button class="tool" data-title="Tentang Website" data-desc="YUDIS X MODS — Website Tools."><div class="symbol">✦</div><strong>Tentang</strong><small>Informasi singkat website.</small></button>
+  </section>
+
+  <div class="section-title"><h2>STATUS WEBSITE</h2><span>REAL-TIME BROWSER</span></div>
+  <section class="panel">
+    <div class="info-row"><span>Koneksi</span><strong id="connectionValue">Online</strong></div>
+    <div class="info-row"><span>Browser</span><strong id="browserValue">Memeriksa...</strong></div>
+    <div class="info-row"><span>Waktu lokal</span><strong id="clockValue">--:--:--</strong></div>
+  </section>
+  <footer>© <span id="year"></span> YUDIS X MODS · Dibuat dengan HTML, CSS & JavaScript</footer>
+</main>
+
+<div class="modal" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="modal-card">
+    <div class="modal-head"><h2 id="settingsTitle">⚙ Pengaturan</h2><button class="close" id="closeSettings" aria-label="Tutup">×</button></div>
+    <div class="setting-line">Nama website: <strong>YUDIS X MODS</strong></div>
+    <div class="setting-line">Tema: <strong>Hijau Neon + Hitam</strong></div>
+    <div class="setting-line">Status: <strong id="modalStatus">Online</strong></div>
+    <button class="action" id="closeAction">TUTUP</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+function updateConnection(){
+  const online = navigator.onLine;
+  $('statusText').textContent = online ? 'ONLINE' : 'OFFLINE';
+  $('statusText').style.color = online ? 'var(--green)' : '#ff6868';
+  $('connectionValue').textContent = online ? 'Online' : 'Offline';
+  $('connectionValue').style.color = online ? 'var(--green)' : '#ff6868';
+  $('modalStatus').textContent = online ? 'Online' : 'Offline';
+}
+function showToast(message){
+  $('toast').textContent = message;
+  $('toast').classList.add('show');
+  setTimeout(()=>$('toast').classList.remove('show'),2200);
+}
+function updateClock(){
+  $('clockValue').textContent = new Date().toLocaleTimeString('id-ID');
+}
+function getBrowser(){
+  const ua = navigator.userAgent;
+  if(ua.includes('Edg/')) return 'Microsoft Edge';
+  if(ua.includes('Chrome/')) return 'Chrome';
+  if(ua.includes('Firefox/')) return 'Firefox';
+  if(ua.includes('Safari/')) return 'Safari';
+  return 'Browser';
+}
+window.addEventListener('online',updateConnection);
+window.addEventListener('offline',updateConnection);
+$('settingsBtn').addEventListener('click',()=>$('settingsModal').classList.add('show'));
+function closeSettings(){$('settingsModal').classList.remove('show')}
+$('closeSettings').addEventListener('click',closeSettings);
+$('closeAction').addEventListener('click',closeSettings);
+$('settingsModal').addEventListener('click',e=>{if(e.target===$('settingsModal'))closeSettings()});
+document.querySelectorAll('.tool').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const title=button.dataset.title;
+    let desc=button.dataset.desc;
+    if(title==='Informasi Perangkat') desc += getBrowser();
+    if(title==='Jam Digital') desc += new Date().toLocaleTimeString('id-ID');
+    if(title==='Koneksi Internet') desc += navigator.onLine ? 'Online' : 'Offline';
+    showToast(title+': '+desc);
+  });
+});
+$('browserValue').textContent=getBrowser();
+$('year').textContent=new Date().getFullYear();
+updateConnection(); updateClock(); setInterval(updateClock,1000);
+window.addEventListener('load',()=>setTimeout(()=>{
+  $('loader').style.opacity='0';
+  setTimeout(()=>$('loader').remove(),550);
+},1900));
+</script>
+</body>
+</html>
